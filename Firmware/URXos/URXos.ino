@@ -75,7 +75,7 @@ unsigned long lastTime2 = 0;
 unsigned long soundTime = 0;
 unsigned long soundLastTime = 0;
 unsigned long lastDebounceTime = 0;
-const int debounceDelay = 100;
+const int debounceDelay = 200;
 int soundDelay = 0;
 int soundDelay1 = 0;
 //Buttons variables
@@ -417,6 +417,7 @@ void setup() {
   //Defining variables
   u8g2.begin();
   u8g2.setFlipMode(1);
+  Serial.begin(9600);
   //u8x8.refreshDisplay();    // only required for SSD1606/7
   //Serial.print(EEPROM.read(addressSnake1));
   // Defining all buttons
@@ -473,9 +474,16 @@ void setup() {
 /****************************************************************/
 void blink() { //Function for all buttons it is called with interupts so that means that is will go here every time you press button.
   if ((millis() - lastDebounceTime) > debounceDelay) {
+    
     y = (digitalRead(forward) * 1) | (digitalRead(down) * -1);
     x = (digitalRead(left) * 1) | (digitalRead(right) * -1);
     active = (digitalRead(a) * 1) | (digitalRead(b) * -1);
+    Serial.print("Y: ");
+    Serial.println(y);
+    Serial.print("X: ");
+    Serial.println(x);
+    Serial.print("A/B: ");
+    Serial.println(active);
     lastDebounceTime = millis();
   }
   timeOfLastInput = millis(); //sleep mode timer reset
@@ -879,6 +887,7 @@ void Menu(bool firstGoThrough, bool go) {
     }
     int i = 0;
     active = 0;
+    
     while (true) {
       i++;
       if (i == 100) {
